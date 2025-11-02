@@ -1,0 +1,40 @@
+<%- include('../includes/header') %>
+
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>បញ្ជី មហាវិទ្យាល័យ</h3>
+    <a href="/faculties/create" class="btn btn-primary">+ បន្ថែម មហាវិទ្យាល័យ</a>
+  </div>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>មហាវិទ្យាល័យ</th>
+        <th>ការពិពណ៌នា</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% faculties.forEach((f, i) => { %>
+      <tr>
+        <td><%= i + 1 %></td>
+        <td><%= f.name %></td>
+        <td><%= f.description || '-' %></td>
+        <td>
+          <a href="/faculties/<%= f.id %>/edit" class="btn btn-sm btn-warning"
+            >កែសម្រួល</a
+          >
+          <form
+            action="/faculties/<%= f.id %>/delete"
+            method="POST"
+            style="display: inline"
+          >
+            <button class="btn btn-sm btn-danger">លុប មហាវិទ្យាល័យ</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

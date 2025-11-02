@@ -1,0 +1,65 @@
+<%- include('includes/header') %>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Students List</h2>
+  <a href="/students/create" class="btn btn-primary mb-3">
+    <i class="fas fa-plus"></i> បន្ថែម សិស្ស
+  </a>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>រូបភាព</th>
+        <th>ឈ្មោះរបស់សិស្ស</th>
+        <th>អត្ថលេខសិស្ស</th>
+        <th>ភេទ</th>
+        <th>ថ្ងៃខែឆ្នាំកំណើត</th>
+        <th>មហាវិទ្យាល័យ</th>
+        <th>លេខទូរស័ព្ទ</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(student => { %>
+      <tr>
+        <td>
+          <% if(student.Image) { %>
+          <img
+            src="<%= student.Image %>"
+            width="50"
+            height="50"
+            class="rounded-circle"
+          />
+          <% } %>
+        </td>
+        <td><%= student.fullname %></td>
+        <td><%= student.studentId %></td>
+        <td><%= student.gender %></td>
+        <td><%= student.dob %></td>
+        <td><%= student.Faculty ? student.Faculty.name : 'N/A' %></td>
+        <td><%= student.phone %></td>
+        <td>
+          <a href="/students/<%= student.id %>" class="btn btn-sm btn-info">
+            <i class="fas fa-eye"></i> ព័ត៌មានលម្អិត
+          </a>
+          <a
+            href="/students/<%= student.id %>/edit"
+            class="btn btn-sm btn-warning"
+          >
+            <i class="fas fa-edit"></i> កែរប្រែរ
+          </a>
+          <form
+            action="/students/<%= student.id %>/delete"
+            method="POST"
+            class="d-inline"
+          >
+            <button type="submit" class="btn btn-sm btn-danger">
+              <i class="fas fa-trash"></i> លុប
+            </button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

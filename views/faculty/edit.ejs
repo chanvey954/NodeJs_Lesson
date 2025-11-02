@@ -1,0 +1,42 @@
+<%- include('../includes/header') %>
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-warning text-white">
+      <h3 class="mb-0">កែសម្រួល​ មហាវិទ្យាល័យ</h3>
+    </div>
+    <div class="card-body">
+      <form action="/faculties/<%= faculty.id %>" method="POST">
+        <!-- Faculty Name -->
+        <div class="mb-3">
+          <label>មហាវិទ្យាល័យ</label>
+          <input
+            type="text"
+            name="name"
+            value="<%= faculty.name %>"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label>ការពិពណ៌នា</label>
+          <textarea name="description" class="form-control" rows="3">
+<%= faculty.description %></textarea
+          >
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-primary me-2">
+            <i class="fas fa-save"></i> កែសម្រួល
+          </button>
+          <a href="/faculties" class="btn btn-secondary">
+            <i class="fas fa-times"></i> លុបចោលសំណើ
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

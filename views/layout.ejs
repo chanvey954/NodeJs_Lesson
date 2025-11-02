@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include("includes/header") %>
+  </head>
+  <body id="page-top">
+    <div id="wrapper">
+      <%- include("includes/sidebar") %>
+
+      <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+          <%- include("includes/navbar") %>
+
+          <!-- Page Content -->
+          <div class="container-fluid">
+            <%- body %>
+            <!-- Page-specific content -->
+          </div>
+        </div>
+
+        <%- include("includes/footer") %>
+      </div>
+    </div>
+
+    <%- include("includes/script") %>
+  </body>
+</html>

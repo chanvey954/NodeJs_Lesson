@@ -1,0 +1,58 @@
+<%- include('includes/header') %>
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">បន្ថែម សិស្ស</h3>
+    </div>
+    <div class="card-body">
+      <form action="/students" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label>ឈ្មោះរបស់សិស្ស</label>
+          <input type="text" name="fullname" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label>អត្ថលេខសិស្ស</label>
+          <input type="text" name="studentId" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label>ភេទ</label>
+          <select name="gender" class="form-control" required>
+            <option value="">-- ជ្រើសរើស ភេទ --</option>
+            <option value="Male">ប្រុស</option>
+            <option value="Female">ស្រី</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label>ថ្ងៃខែឆ្នាំកំណើត</label>
+          <input type="date" name="dob" class="form-control" />
+        </div>
+        <div class="mb-3">
+          <label>មហាវិទ្យាល័យ</label>
+          <select name="facultyId" class="form-control" required>
+            <option value="">-- ជ្រើសរើស មហាវិទ្យាល័យ --</option>
+            <% faculties.forEach(faculty => { %>
+            <option value="<%= faculty.id %>"><%= faculty.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label>លេខទូរស័ព្ទ</label>
+          <input type="text" name="phone" class="form-control" />
+        </div>
+        <div class="mb-3">
+          <label>រូបភាព</label>
+          <input type="file" name="Image" class="form-control" />
+        </div>
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-success me-2">
+            <i class="fas fa-plus"></i> បង្កើត
+          </button>
+          <a href="/students" class="btn btn-secondary">
+            <i class="fas fa-times"></i> លុបចោលសំណើ
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
